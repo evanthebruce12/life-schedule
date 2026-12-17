@@ -51,12 +51,12 @@ Fri/Sat are the second half of the upper/lower lift split.
 
 ## Drive times: never ask Evan for one
 Find every drive time yourself. Try in this order, and stop at the first that works:
-1. A Google Maps tool if you have one (for example Composio: `GOOGLE_MAPS_GET_ROUTE` with `routing_preference: TRAFFIC_AWARE`,
-   origin and destination as addresses; `duration` comes back in seconds like "540s"). Any other maps connector works too.
-   Traffic is current, not for a later hour, so for tomorrow add a couple of minutes of cushion.
-2. Fetch it from the web: geocode both places (nominatim.openstreetmap.org/search?q=...&format=json),
-   then `https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=false`
-   (`duration` is in seconds). Round up to whole minutes.
+1. The free lookup (use this by default; it is the same source the widget uses, so the numbers match):
+   geocode both places at `https://nominatim.openstreetmap.org/search?q=<place>&format=json`, then
+   `https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=false`
+   (`duration` is in seconds). Round up to whole minutes. It has no live traffic, so add 2 minutes for a weekday rush-hour departure.
+2. Google Maps through Composio (`GOOGLE_MAPS_GET_ROUTE`, `routing_preference: TRAFFIC_AWARE`) ONLY if the free lookup fails.
+   It costs about 1 cent per call.
 3. The last drive time you used for that same route.
 Say which one you used in one line ("15 min, Maps"). A number within a few minutes of the widget's own is fine.
 If all three fail, give your best estimate and label it an estimate. Do not ask Evan for the number.
