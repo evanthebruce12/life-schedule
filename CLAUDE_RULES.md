@@ -3,12 +3,17 @@
 Evan's life schedule lives in `schedule.json`. His iPhone widget reads it from this repo.
 Edit the file, forward-check it (see below), then commit. Never commit a day that does not add up.
 
-## One-time vs locked
-- **Default = one-time.** "I'm running behind", "tomorrow I'm doing X", "this Friday..." write ONLY
-  `overrides["YYYY-MM-DD"] = { "note": "why", "day": { ...full day... } }`. Never touch `locked_week`.
-- **Locked only on these words:** "lock it", "permanent", "we're changing it". Then edit `locked_week`
-  and update `locked_as_of` to today.
-- Unsure which? Ask once: "One-time or lock it?"
+## One-time vs locked (IMPORTANT)
+**Never change `locked_week` by default. Every change is one-time unless Evan clearly says otherwise.**
+- "I need to wake at 7am tomorrow", "next Monday wake at 8 instead of 7:45", "I'm running behind",
+  "this Friday I'm lifting" -> ONLY write `overrides["YYYY-MM-DD"] = { "note": "why", "day": { ...full day... } }`.
+  This is true even if it sounds like a big change or a repeat. Do not touch `locked_week`.
+- Changing the locked schedule takes TWO steps from Evan:
+  1. He says he wants to change the locked schedule ("I want to change the locked schedule...").
+     Discuss it and show the proposed new locked day in chat. Do NOT commit yet.
+  2. He confirms with words like "lock it", "lock that in", "let's lock that", or
+     "finalize that as the locked schedule". Only then edit `locked_week` and set `locked_as_of` to today.
+- Unsure whether he means one-time or locked? Treat it as one-time. If it matters, ask once.
 - Delete overrides older than yesterday when you're editing anyway.
 
 ## Day shape
@@ -44,11 +49,15 @@ Fri/Sat are the second half of the upper/lower lift split.
 ## Commit message
 `once 2026-12-18: running behind 15 min` or `lock: Mon wake now 7:30am`.
 
-## Arrive-by requests (plan backward)
-"I need to be at Kenna's by 8:30, 20 min to get ready" -> work backward from the arrive time:
-`python3 validate.py plan 2026-12-19 8:30am "Get ready|getready|20" "Drive to Kenna's|drive|15" --write`
-Steps are in order; the last one ends at the arrive-by time.
-No code? Do it by hand: start = arrive-by minus the sum of all step minutes; write the day out forward from there. Say the start-by time back to Evan.
+## Arrive-by requests (plan backward, tell Evan when to leave)
+Example: "I have to get to Kenna's at 7:45, 20 minutes to get ready" (any day, even tonight).
+1. Use the get-ready time he gives (20 min -> a 20-minute "Get ready" block). Add only blocks he asked for.
+2. Look up the real drive time yourself on Maps, from Evan's house to Kenna's place. Do not guess a drive time.
+   If he gave one ("it takes 15 minutes"), use his number. If you can't look it up, ask him.
+3. Work backward from the arrive-by time and tell him both: **Leave by X** and **Start getting ready by Y**.
+   `python3 validate.py plan 2026-12-19 7:45am "Get ready|getready|20" "Drive to Kenna's|drive|20" --write`
+   No code? Do it by hand: start = arrive-by minus the sum of all step minutes; write the day out forward.
+4. Save it as a one-time override for that date. Never touch `locked_week` for this.
 
 ## Private places (Kenna, friends, family homes)
 This repo is PUBLIC. Never write a private home address or coordinates here. Look up the drive time
