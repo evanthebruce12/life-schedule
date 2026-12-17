@@ -269,6 +269,25 @@
           }
         ]
       }
+    },
+    "2026-12-17": {
+      "note": "arrive-by plan",
+      "day": {
+        "start": "7:05pm",
+        "end": "7:45pm",
+        "blocks": [
+          {
+            "label": "Get ready",
+            "min": 25,
+            "kind": "getready"
+          },
+          {
+            "label": "Drive",
+            "min": 15,
+            "kind": "drive"
+          }
+        ]
+      }
     }
   }
 }
