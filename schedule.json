@@ -28,8 +28,8 @@
   },
   "locked_week": {
     "mon": {
-      "start": "7:45am",
-      "end": "6pm",
+      "start": "7:30am",
+      "end": "5:45pm",
       "blocks": [
         {
           "label": "Wake",
