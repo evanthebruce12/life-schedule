@@ -8,82 +8,250 @@
     "fall_asleep_min": 15
   },
   "places": {
-    "home": { "name": "Home (Holland, MI area)", "lat": 42.7875, "lon": -86.1089 },
-    "gym": { "name": "Fit in 24", "lat": null, "lon": null },
-    "work": { "name": "Work", "lat": null, "lon": null },
-    "office": { "name": "Engedi office", "lat": null, "lon": null }
+    "home": {
+      "name": "Home (Holland, MI area)",
+      "lat": 42.7875,
+      "lon": -86.1089
+    },
+    "gym": {
+      "name": "Fit in 24",
+      "address": "91 Douglas Ave, Holland, MI 49424",
+      "lat": 42.8038,
+      "lon": -86.1111
+    },
+    "work": {
+      "name": "Work",
+      "lat": null,
+      "lon": null
+    },
+    "office": {
+      "name": "Engedi Church",
+      "address": "710 Chicago Dr, Holland, MI 49423",
+      "lat": 42.7977,
+      "lon": -86.0774
+    }
   },
   "locked_week": {
     "mon": {
       "start": "7:45am",
       "end": "6pm",
       "blocks": [
-        { "label": "Wake", "min": 0, "kind": "wake" },
-        { "label": "Bible & Breakfast", "min": 60, "kind": "bible" },
-        { "label": "Get ready", "min": 35, "kind": "getready" },
-        { "label": "Drive to work", "min": 10, "kind": "drive", "to": "work" },
-        { "label": "Work", "min": 510, "kind": "work" }
+        {
+          "label": "Wake",
+          "min": 0,
+          "kind": "wake"
+        },
+        {
+          "label": "Bible & Breakfast",
+          "min": 60,
+          "kind": "bible"
+        },
+        {
+          "label": "Get ready",
+          "min": 35,
+          "kind": "getready"
+        },
+        {
+          "label": "Drive to work",
+          "min": 10,
+          "kind": "drive",
+          "to": "work"
+        },
+        {
+          "label": "Work",
+          "min": 510,
+          "kind": "work"
+        }
       ]
     },
     "tue": {
       "start": "6:50am",
       "end": "2:15pm",
       "blocks": [
-        { "label": "Wake", "min": 0, "kind": "wake" },
-        { "label": "Bible & Breakfast", "min": 60, "kind": "bible" },
-        { "label": "Get ready", "min": 15, "kind": "getready" },
-        { "label": "Drive to gym (Fit in 24)", "min": 5, "kind": "drive", "to": "gym" },
-        { "label": "Lift", "min": 70, "kind": "workout" },
-        { "label": "Drive back", "min": 5, "kind": "drive", "to": "home" },
-        { "label": "Get ready", "min": 35, "kind": "getready" },
-        { "label": "Sermon prep / WFH", "min": 255, "kind": "work" }
+        {
+          "label": "Wake",
+          "min": 0,
+          "kind": "wake"
+        },
+        {
+          "label": "Bible & Breakfast",
+          "min": 60,
+          "kind": "bible"
+        },
+        {
+          "label": "Get ready",
+          "min": 15,
+          "kind": "getready"
+        },
+        {
+          "label": "Drive to gym (Fit in 24)",
+          "min": 5,
+          "kind": "drive",
+          "to": "gym"
+        },
+        {
+          "label": "Lift",
+          "min": 70,
+          "kind": "workout"
+        },
+        {
+          "label": "Drive back",
+          "min": 5,
+          "kind": "drive",
+          "to": "home"
+        },
+        {
+          "label": "Get ready",
+          "min": 35,
+          "kind": "getready"
+        },
+        {
+          "label": "Sermon prep / WFH",
+          "min": 255,
+          "kind": "work"
+        }
       ]
     },
     "wed": {
       "start": "7:45am",
       "end": "6pm",
       "blocks": [
-        { "label": "Wake", "min": 0, "kind": "wake" },
-        { "label": "Bible & Breakfast", "min": 60, "kind": "bible" },
-        { "label": "Get ready", "min": 35, "kind": "getready" },
-        { "label": "Drive to work", "min": 10, "kind": "drive", "to": "work" },
-        { "label": "Work", "min": 510, "kind": "work" }
+        {
+          "label": "Wake",
+          "min": 0,
+          "kind": "wake"
+        },
+        {
+          "label": "Bible & Breakfast",
+          "min": 60,
+          "kind": "bible"
+        },
+        {
+          "label": "Get ready",
+          "min": 35,
+          "kind": "getready"
+        },
+        {
+          "label": "Drive to work",
+          "min": 10,
+          "kind": "drive",
+          "to": "work"
+        },
+        {
+          "label": "Work",
+          "min": 510,
+          "kind": "work"
+        }
       ]
     },
     "thu": {
       "start": "6:50am",
       "end": "2:55pm",
       "blocks": [
-        { "label": "Wake", "min": 0, "kind": "wake" },
-        { "label": "Bible & Breakfast", "min": 60, "kind": "bible" },
-        { "label": "Get ready", "min": 15, "kind": "getready" },
-        { "label": "Drive to gym (Fit in 24)", "min": 5, "kind": "drive", "to": "gym" },
-        { "label": "Lift", "min": 70, "kind": "workout" },
-        { "label": "Drive back", "min": 5, "kind": "drive", "to": "home" },
-        { "label": "Get ready", "min": 35, "kind": "getready" },
-        { "label": "WFH", "min": 140, "kind": "work" },
-        { "label": "Lunch", "min": 20, "kind": "meal" },
-        { "label": "Buffer", "min": 10, "kind": "buffer" },
-        { "label": "Drive to office (Engedi)", "min": 10, "kind": "drive", "to": "office" },
-        { "label": "Office", "min": 115, "kind": "work" }
+        {
+          "label": "Wake",
+          "min": 0,
+          "kind": "wake"
+        },
+        {
+          "label": "Bible & Breakfast",
+          "min": 60,
+          "kind": "bible"
+        },
+        {
+          "label": "Get ready",
+          "min": 15,
+          "kind": "getready"
+        },
+        {
+          "label": "Drive to gym (Fit in 24)",
+          "min": 5,
+          "kind": "drive",
+          "to": "gym"
+        },
+        {
+          "label": "Lift",
+          "min": 70,
+          "kind": "workout"
+        },
+        {
+          "label": "Drive back",
+          "min": 5,
+          "kind": "drive",
+          "to": "home"
+        },
+        {
+          "label": "Get ready",
+          "min": 35,
+          "kind": "getready"
+        },
+        {
+          "label": "WFH",
+          "min": 140,
+          "kind": "work"
+        },
+        {
+          "label": "Lunch",
+          "min": 20,
+          "kind": "meal"
+        },
+        {
+          "label": "Buffer",
+          "min": 10,
+          "kind": "buffer"
+        },
+        {
+          "label": "Drive to office (Engedi)",
+          "min": 10,
+          "kind": "drive",
+          "to": "office"
+        },
+        {
+          "label": "Office",
+          "min": 115,
+          "kind": "work"
+        }
       ]
     },
     "fri": {
       "unstructured": true,
-      "needs": ["wake time", "lift length (second half of upper/lower split)"]
+      "needs": [
+        "wake time",
+        "lift length (second half of upper/lower split)"
+      ]
     },
     "sat": {
       "unstructured": true,
-      "needs": ["wake time", "lift length (second half of upper/lower split)"]
+      "needs": [
+        "wake time",
+        "lift length (second half of upper/lower split)"
+      ]
     },
     "sun": {
       "start": "6:35am",
       "end": "12:30pm",
       "blocks": [
-        { "label": "Breakfast", "min": 15, "kind": "meal" },
-        { "label": "Get ready", "min": 45, "kind": "getready" },
-        { "label": "Drive to church", "min": 15, "kind": "drive", "to": "work" },
-        { "label": "Church & work", "min": 280, "kind": "work" }
+        {
+          "label": "Breakfast",
+          "min": 15,
+          "kind": "meal"
+        },
+        {
+          "label": "Get ready",
+          "min": 45,
+          "kind": "getready"
+        },
+        {
+          "label": "Drive to church",
+          "min": 15,
+          "kind": "drive",
+          "to": "office"
+        },
+        {
+          "label": "Church & work",
+          "min": 280,
+          "kind": "work"
+        }
       ]
     }
   },
