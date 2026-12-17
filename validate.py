@@ -88,6 +88,17 @@ def validate(data):
             errors.append(f"override {date} needs a full 'day'")
         else:
             check_day(f"overrides.{date}", ov["day"], errors)
+    for date, lst in data.get("extras", {}).items():
+        try:
+            datetime.date.fromisoformat(date)
+        except ValueError:
+            errors.append(f"extras key {date} is not YYYY-MM-DD")
+            continue
+        for i, ex in enumerate(lst):
+            if "day" not in ex:
+                errors.append(f"extras {date}[{i}] needs a 'day'")
+            else:
+                check_day(f"extras.{date}[{i}]", ex["day"], errors)
     for b in [b for d in data["locked_week"].values() for b in d.get("blocks", [])]:
         if b["kind"] == "drive" and b.get("to") not in data["places"]:
             errors.append(f"drive '{b['label']}' has unknown place '{b.get('to')}'")
@@ -121,9 +132,14 @@ def main(argv):
         day, src = day_for(data, date)
         print(f"{date} ({src})")
         if day.get("unstructured"):
-            print("unstructured: needs", ", ".join(day["needs"])); return 0
-        for label, s, e, _ in resolve(day):
+            print("unstructured: needs", ", ".join(day["needs"]))
+        else:
+          for label, s, e, _ in resolve(day):
             print(f"  {fmt(s)}-{fmt(e)}  {label}" if e > s else f"  {fmt(s)}  {label}")
+        for ex in data.get("extras", {}).get(date.isoformat(), []):
+            print(f"  + extra: {ex.get('note', '')}")
+            for label, s, e, _ in resolve(ex["day"]):
+                print(f"    {fmt(s)}-{fmt(e)}  {label}" if e > s else f"    {fmt(s)}  {label}")
         return 0
     if cmd == "sleep":
         fall = parse(argv[2]); asleep = fall + data["prefs"]["fall_asleep_min"]
@@ -149,12 +165,12 @@ def main(argv):
             print(f"  {fmt(s)}-{fmt(e)}  {label}")
         print(f"start by {fmt(start)} to arrive at {fmt(arrive)}")
         if "--write" in argv:
-            data["overrides"][date] = {"note": "planned backward from arrive-by", "day": day}
+            data.setdefault("extras", {}).setdefault(date, []).append({"note": "arrive-by plan", "day": day})
             errs = validate(data)
             if errs:
                 print("FAIL"); [print(" -", e) for e in errs]; return 1
             (ROOT / "schedule.json").write_text(json.dumps(data, indent=2) + "\n")
-            print(f"wrote override for {date}")
+            print(f"wrote extra plan for {date} (added on top of the normal day)")
         return 0
     print(__doc__); return 2
 

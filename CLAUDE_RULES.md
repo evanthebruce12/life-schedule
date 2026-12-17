@@ -3,18 +3,22 @@
 Evan's life schedule lives in `schedule.json`. His iPhone widget reads it from this repo.
 Edit the file, forward-check it (see below), then commit. Never commit a day that does not add up.
 
-## One-time vs locked (IMPORTANT)
-**Never change `locked_week` by default. Every change is one-time unless Evan clearly says otherwise.**
-- "I need to wake at 7am tomorrow", "next Monday wake at 8 instead of 7:45", "I'm running behind",
-  "this Friday I'm lifting" -> ONLY write `overrides["YYYY-MM-DD"] = { "note": "why", "day": { ...full day... } }`.
-  This is true even if it sounds like a big change or a repeat. Do not touch `locked_week`.
-- Changing the locked schedule takes TWO steps from Evan:
-  1. He says he wants to change the locked schedule ("I want to change the locked schedule...").
-     Discuss it and show the proposed new locked day in chat. Do NOT commit yet.
-  2. He confirms with words like "lock it", "lock that in", "let's lock that", or
-     "finalize that as the locked schedule". Only then edit `locked_week` and set `locked_as_of` to today.
-- Unsure whether he means one-time or locked? Treat it as one-time. If it matters, ask once.
-- Delete overrides older than yesterday when you're editing anyway.
+## Three kinds of change (IMPORTANT)
+Evan's locked week is the normal schedule. It shows on his widget every week. Nothing below deletes or replaces it by accident.
+
+1. **Extra plan (the most common).** Anything new on top of the normal day: "be at Kenna's at 7:45", an errand, an evening plan,
+   a random question about a day, even after his normal workday is over. The normal day STAYS.
+   Write `extras["YYYY-MM-DD"] = [ { "note": "why", "day": { "start", "end", "blocks": [...] } } ]` (append to the list if there is one).
+   Never delete the normal day. Past dates are ignored by the widget, so you never need to clean these up for it to work.
+2. **Change to the normal day, one time.** "Tomorrow I wake at 7am", "next Monday wake at 8 instead of 7:45", "I'm running behind".
+   Write ONLY `overrides["YYYY-MM-DD"] = { "note": "why", "day": { ...full day... } }`. This replaces that one date; every other week stays locked.
+3. **Locked schedule.** Changes `locked_week` and applies every week from now on. Takes TWO steps from Evan:
+   a. He says he wants to change the locked schedule. Discuss it and show the proposed day in chat. Do NOT commit yet.
+   b. He confirms: "lock it", "lock that in", "let's lock that", "finalize that as the locked schedule". Only then edit `locked_week` and set `locked_as_of` to today.
+
+Never touch `locked_week` for 1 or 2, even if the change sounds big. Unsure which kind? Treat it as an extra plan (1) and say so.
+If an extra plan overlaps blocks in his normal day (his Tuesday lift, say), still save it, and tell him exactly what overlaps so he can decide.
+Questions with no plan to save ("what time would I need to leave for X?"): just answer, and save nothing unless he says to.
 
 ## Day shape
 `{ "start": "6:50am", "end": "2:55pm", "blocks": [ {label, min, kind, to?} ... ] }`
@@ -70,7 +74,7 @@ Example: "I have to get to Kenna's at 7:45, 20 minutes to get ready" (any day, e
 3. Work backward from the arrive-by time and tell him both: **Leave by X** and **Start getting ready by Y**.
    `python3 validate.py plan 2026-12-19 7:45am "Get ready|getready|20" "Drive|drive|20" --write`
    No code? Do it by hand: start = arrive-by minus the sum of all step minutes; write the day out forward.
-4. Save it as a one-time override for that date. Never touch `locked_week` for this.
+4. Save it as an extra plan (`extras`) for that date, on top of his normal day. Never touch `locked_week` and never replace his normal day for this.
 5. Say the full date back ("Saturday, Dec 19") so a wrong guess is caught. Today-vs-next and after-midnight "tomorrow" are easy to get wrong.
 6. If the plan overlaps blocks from his locked day (e.g. his Tuesday lift), list the conflicts and ask which to drop. Never silently delete a block.
 
