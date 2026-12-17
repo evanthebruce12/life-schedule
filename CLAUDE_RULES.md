@@ -1,0 +1,42 @@
+# Rules for Claude (read before editing schedule.json)
+
+Evan's life schedule lives in `schedule.json`. His iPhone widget reads it from this repo.
+Edit the file, run `python3 validate.py`, then commit. Never commit if validation fails.
+
+## One-time vs locked
+- **Default = one-time.** "I'm running behind", "tomorrow I'm doing X", "this Friday..." write ONLY
+  `overrides["YYYY-MM-DD"] = { "note": "why", "day": { ...full day... } }`. Never touch `locked_week`.
+- **Locked only on these words:** "lock it", "permanent", "we're changing it". Then edit `locked_week`
+  and update `locked_as_of` to today.
+- Unsure which? Ask once: "One-time or lock it?"
+- Delete overrides older than yesterday when you're editing anyway.
+
+## Day shape
+`{ "start": "6:50am", "end": "2:55pm", "blocks": [ {label, min, kind, to?} ... ] }`
+Blocks run back to back from `start`. Each has a duration in minutes (`min`); a Wake block is 0.
+Kinds: wake, bible, meal, getready, drive, workout, work, errand, pickup, buffer.
+Drive blocks add `"to": "<place key>"`; add new places to `places` with lat/lon (look them up).
+The widget replaces a drive block's `min` with a real route time when it can.
+
+## Forward-check (required)
+Durations must add up to the expected end: `start + sum(min) == end`.
+Compute it, set `end` to the intended time, then run `python3 validate.py`. Fix mismatches by
+changing a duration or the end, and tell Evan which you changed. Never fudge a block to make it fit silently.
+
+## Time format
+Write times like `9am`, `2:15pm`, `12:20pm`. No 24-hour, no `:00`.
+
+## Sleep math
+Evan gives when he starts falling asleep. He is asleep 15 minutes later; count sleep from then.
+`python3 validate.py sleep 10:30pm wake 6:50am` -> asleep 10:45pm, 8h 5m.
+
+## Standard blocks
+- "Bible & Breakfast" = 60 min. Just breakfast = 30 min (Sunday's breakfast is 15 min as locked).
+
+## Random days (Fri/Sat or any one-off)
+Build the whole day as an override from what he tells you, e.g. wake, lift (ask length), drive home,
+get ready, drive to pick up Kenna, then the next stop. Ask for missing wake time and lift length.
+Fri/Sat are the second half of the upper/lower lift split.
+
+## Commit message
+`once 2026-12-18: running behind 15 min` or `lock: Mon wake now 7:30am`.
