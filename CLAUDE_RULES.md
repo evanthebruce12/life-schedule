@@ -51,7 +51,9 @@ Fri/Sat are the second half of the upper/lower lift split.
 
 ## Drive times: never ask Evan for one
 Find every drive time yourself. Try in this order, and stop at the first that works:
-1. Your maps/directions connector or tool. Ask for the drive at the **departure time** (traffic differs by hour), not "now".
+1. A Google Maps tool if you have one (for example Composio: `GOOGLE_MAPS_GET_ROUTE` with `routing_preference: TRAFFIC_AWARE`,
+   origin and destination as addresses; `duration` comes back in seconds like "540s"). Any other maps connector works too.
+   Traffic is current, not for a later hour, so for tomorrow add a couple of minutes of cushion.
 2. Fetch it from the web: geocode both places (nominatim.openstreetmap.org/search?q=...&format=json),
    then `https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=false`
    (`duration` is in seconds). Round up to whole minutes.
