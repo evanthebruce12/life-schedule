@@ -252,7 +252,7 @@
   },
   "overrides": {
     "2026-12-19": {
-      "note": "planned backward from arrive-by",
+      "note": "arrive-by plan",
       "day": {
         "start": "7:55am",
         "end": "8:30am",
@@ -263,7 +263,7 @@
             "kind": "getready"
           },
           {
-            "label": "Drive to Kenna's",
+            "label": "Drive",
             "min": 15,
             "kind": "drive"
           }

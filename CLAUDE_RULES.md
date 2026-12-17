@@ -49,18 +49,34 @@ Fri/Sat are the second half of the upper/lower lift split.
 ## Commit message
 `once 2026-12-18: running behind 15 min` or `lock: Mon wake now 7:30am`.
 
+## Drive times: never ask Evan for one
+Find every drive time yourself. Try in this order, and stop at the first that works:
+1. Your maps/directions connector or tool. Ask for the drive at the **departure time** (traffic differs by hour), not "now".
+2. Fetch it from the web: geocode both places (nominatim.openstreetmap.org/search?q=...&format=json),
+   then `https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=false`
+   (`duration` is in seconds). Round up to whole minutes.
+3. The last drive time you used for that same route.
+Say which one you used in one line ("15 min, Maps"). A number within a few minutes of the widget's own is fine.
+If all three fail, give your best estimate and label it an estimate. Do not ask Evan for the number.
+If he gives a drive time himself, use his.
+**Origin:** the previous stop in that day's plan; if there is none, home (use Evan's real address from memory, not the repo).
+
 ## Arrive-by requests (plan backward, tell Evan when to leave)
 Example: "I have to get to Kenna's at 7:45, 20 minutes to get ready" (any day, even tonight).
 1. Use the get-ready time he gives (20 min -> a 20-minute "Get ready" block). Add only blocks he asked for.
-2. Look up the real drive time yourself on Maps, from Evan's house to Kenna's place. Do not guess a drive time.
-   If he gave one ("it takes 15 minutes"), use his number. If you can't look it up, ask him.
+2. Look up the drive time as above.
 3. Work backward from the arrive-by time and tell him both: **Leave by X** and **Start getting ready by Y**.
-   `python3 validate.py plan 2026-12-19 7:45am "Get ready|getready|20" "Drive to Kenna's|drive|20" --write`
+   `python3 validate.py plan 2026-12-19 7:45am "Get ready|getready|20" "Drive|drive|20" --write`
    No code? Do it by hand: start = arrive-by minus the sum of all step minutes; write the day out forward.
 4. Save it as a one-time override for that date. Never touch `locked_week` for this.
+5. Say the full date back ("Saturday, Dec 19") so a wrong guess is caught. Today-vs-next and after-midnight "tomorrow" are easy to get wrong.
+6. If the plan overlaps blocks from his locked day (e.g. his Tuesday lift), list the conflicts and ask which to drop. Never silently delete a block.
 
-## Private places (Kenna, friends, family homes)
-This repo is PUBLIC. Never write a private home address or coordinates here. Look up the drive time
-yourself (Kenna's address is in chat/memory, not the repo), then write only minutes on the drive block
+## Public repo: keep people and private places out
+This repo is public. Never put a person's name, a home address, or coordinates in `label`, `note`, or anywhere in it.
+Use generic labels: "Drive", "Pickup", "Errand", "Dinner". Public businesses (gym, church) are fine in `places`.
+
+## Private places (friends, family homes)
+Look up the drive time yourself (the address is in chat/memory, not the repo), then write only minutes on the drive block
 with no `"to"`. The widget uses that fixed time. Only businesses in `places` get live route times.
 Stops after Kenna's (a restaurant, a store) may be added to `places` if they are public businesses.
