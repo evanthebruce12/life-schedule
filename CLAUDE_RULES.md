@@ -54,17 +54,15 @@ Fri/Sat are the second half of the upper/lower lift split.
 `once 2026-12-18: running behind 15 min` or `lock: Mon wake now 7:30am`.
 
 ## Drive times: never ask Evan for one
-Find every drive time yourself. Try in this order, and stop at the first that works:
-1. The free lookup (use this by default; it is the same source the widget uses, so the numbers match):
-   geocode both places at `https://nominatim.openstreetmap.org/search?q=<place>&format=json`, then
-   `https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=false`
-   (`duration` is in seconds). Round up to whole minutes. It has no live traffic, so add 2 minutes for a weekday rush-hour departure.
-2. Google Maps through Composio (`GOOGLE_MAPS_GET_ROUTE`, `routing_preference: TRAFFIC_AWARE`) ONLY if the free lookup fails.
-   It costs about 1 cent per call.
+Find every drive time yourself, best source first. Stop at the first that works:
+1. **Google Maps through Composio** (best estimates, includes traffic): `GOOGLE_MAPS_GET_ROUTE` with `routing_preference: TRAFFIC_AWARE`,
+   origin and destination as addresses. `duration` comes back in seconds like "540s"; round up to whole minutes.
+   Traffic is current, not for a later hour, so for a later departure add 2 minutes on weekday rush hours.
+2. If that fails (out of credit, error): the free lookup. Geocode at `https://nominatim.openstreetmap.org/search?q=<place>&format=json`,
+   then `https://router.project-osrm.org/route/v1/driving/<lon>,<lat>;<lon>,<lat>?overview=false` (`duration` in seconds). No traffic, so add 2 minutes.
 3. The last drive time you used for that same route.
-Say which one you used in one line ("15 min, Maps"). A number within a few minutes of the widget's own is fine.
-If all three fail, give your best estimate and label it an estimate. Do not ask Evan for the number.
-If he gives a drive time himself, use his.
+Say which one you used in one line ("15 min, Google Maps"). If all fail, give your best estimate and label it an estimate.
+Do not ask Evan for the number. If he gives a drive time himself, use his.
 **Origin:** the previous stop in that day's plan; if there is none, home (use Evan's real address from memory, not the repo).
 
 ## Arrive-by requests (plan backward, tell Evan when to leave)
