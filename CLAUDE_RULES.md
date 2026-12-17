@@ -1,7 +1,7 @@
 # Rules for Claude (read before editing schedule.json)
 
 Evan's life schedule lives in `schedule.json`. His iPhone widget reads it from this repo.
-Edit the file, run `python3 validate.py`, then commit. Never commit if validation fails.
+Edit the file, forward-check it (see below), then commit. Never commit a day that does not add up.
 
 ## One-time vs locked
 - **Default = one-time.** "I'm running behind", "tomorrow I'm doing X", "this Friday..." write ONLY
@@ -19,8 +19,11 @@ Drive blocks add `"to": "<place key>"`; add new places to `places` with lat/lon 
 The widget replaces a drive block's `min` with a real route time when it can.
 
 ## Forward-check (required)
+If you can run code, use `python3 validate.py`. If you cannot, do the same check by hand before committing:
+add every block's `min` for the day, add that total to `start`, and confirm it equals `end`
+(example: 6:50am + 445 min = 2:15pm). Show Evan the sum in your reply. Never skip it.
 Durations must add up to the expected end: `start + sum(min) == end`.
-Compute it, set `end` to the intended time, then run `python3 validate.py`. Fix mismatches by
+Compute it and set `end` to the intended time. Fix mismatches by
 changing a duration or the end, and tell Evan which you changed. Never fudge a block to make it fit silently.
 
 ## Time format
