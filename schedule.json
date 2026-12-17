@@ -16,8 +16,8 @@
     "gym": {
       "name": "Fit in 24",
       "address": "91 Douglas Ave, Holland, MI 49424",
-      "lat": 42.8038,
-      "lon": -86.1111
+      "lat": 42.8026,
+      "lon": -86.1125
     },
     "office": {
       "name": "Engedi Church",
@@ -266,41 +266,6 @@
             "label": "Drive",
             "min": 15,
             "kind": "drive"
-          }
-        ]
-      }
-    },
-    "2026-12-21": {
-      "note": "waking 15 min later, everything shifts 15 min",
-      "day": {
-        "start": "8am",
-        "end": "6:15pm",
-        "blocks": [
-          {
-            "label": "Wake",
-            "min": 0,
-            "kind": "wake"
-          },
-          {
-            "label": "Bible & Breakfast",
-            "min": 60,
-            "kind": "bible"
-          },
-          {
-            "label": "Get ready",
-            "min": 35,
-            "kind": "getready"
-          },
-          {
-            "label": "Drive to work",
-            "min": 10,
-            "kind": "drive",
-            "to": "office"
-          },
-          {
-            "label": "Work",
-            "min": 510,
-            "kind": "work"
           }
         ]
       }
