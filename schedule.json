@@ -19,11 +19,6 @@
       "lat": 42.8038,
       "lon": -86.1111
     },
-    "work": {
-      "name": "Work",
-      "lat": null,
-      "lon": null
-    },
     "office": {
       "name": "Engedi Church",
       "address": "710 Chicago Dr, Holland, MI 49423",
@@ -55,7 +50,7 @@
           "label": "Drive to work",
           "min": 10,
           "kind": "drive",
-          "to": "work"
+          "to": "office"
         },
         {
           "label": "Work",
@@ -135,7 +130,7 @@
           "label": "Drive to work",
           "min": 10,
           "kind": "drive",
-          "to": "work"
+          "to": "office"
         },
         {
           "label": "Work",
