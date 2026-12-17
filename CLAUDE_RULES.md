@@ -16,7 +16,7 @@ Edit the file, forward-check it (see below), then commit. Never commit a day tha
 Blocks run back to back from `start`. Each has a duration in minutes (`min`); a Wake block is 0.
 Kinds: wake, bible, meal, getready, drive, workout, work, errand, pickup, buffer.
 Drive blocks add `"to": "<place key>"`; add new places to `places` with lat/lon (look them up).
-The widget replaces a drive block's `min` with a real route time when it can.
+The widget shows live route time next to a drive block (and flags it if it runs over) but keeps the schedule's `min` as written, so write a realistic `min`.
 
 ## Forward-check (required)
 If you can run code, use `python3 validate.py`. If you cannot, do the same check by hand before committing:
@@ -47,7 +47,8 @@ Fri/Sat are the second half of the upper/lower lift split.
 ## Arrive-by requests (plan backward)
 "I need to be at Kenna's by 8:30, 20 min to get ready" -> work backward from the arrive time:
 `python3 validate.py plan 2026-12-19 8:30am "Get ready|getready|20" "Drive to Kenna's|drive|15" --write`
-Steps are in order; the last one ends at the arrive-by time. Say the start-by time back to Evan.
+Steps are in order; the last one ends at the arrive-by time.
+No code? Do it by hand: start = arrive-by minus the sum of all step minutes; write the day out forward from there. Say the start-by time back to Evan.
 
 ## Private places (Kenna, friends, family homes)
 This repo is PUBLIC. Never write a private home address or coordinates here. Look up the drive time
