@@ -40,3 +40,14 @@ Fri/Sat are the second half of the upper/lower lift split.
 
 ## Commit message
 `once 2026-12-18: running behind 15 min` or `lock: Mon wake now 7:30am`.
+
+## Arrive-by requests (plan backward)
+"I need to be at Kenna's by 8:30, 20 min to get ready" -> work backward from the arrive time:
+`python3 validate.py plan 2026-12-19 8:30am "Get ready|getready|20" "Drive to Kenna's|drive|15" --write`
+Steps are in order; the last one ends at the arrive-by time. Say the start-by time back to Evan.
+
+## Private places (Kenna, friends, family homes)
+This repo is PUBLIC. Never write a private home address or coordinates here. Look up the drive time
+yourself (Kenna's address is in chat/memory, not the repo), then write only minutes on the drive block
+with no `"to"`. The widget uses that fixed time. Only businesses in `places` get live route times.
+Stops after Kenna's (a restaurant, a store) may be added to `places` if they are public businesses.

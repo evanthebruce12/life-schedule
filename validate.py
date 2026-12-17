@@ -6,6 +6,10 @@
   python3 validate.py sleep 10:30pm [wake 6:50am]
                                       asleep = start falling asleep + 15 min
   python3 validate.py week            weekly work total
+  python3 validate.py plan 2026-12-19 8:30am "Get ready|getready|20" "Drive to Kenna's|drive|15" [--write]
+                                      plan BACKWARD from an arrive-by time; steps in order,
+                                      the last one ends at the arrive-by time. --write saves
+                                      a one-time override (full day, forward-checked).
 """
 import json, re, sys, datetime, pathlib
 
@@ -131,6 +135,27 @@ def main(argv):
     if cmd == "week":
         tot = sum(work_minutes(d) for d in data["locked_week"].values())
         print(f"locked week work total: {tot // 60}h {tot % 60}m"); return 0
+    if cmd == "plan":
+        date = argv[2]; datetime.date.fromisoformat(date)
+        arrive = parse(argv[3])
+        steps = [a for a in argv[4:] if not a.startswith("--")]
+        blocks = []
+        for st in steps:
+            label, kind, mins = (st.split("|") + ["", ""])[:3]
+            blocks.append({"label": label, "min": int(mins), "kind": kind})
+        start = arrive - sum(b["min"] for b in blocks)
+        day = {"start": fmt(start), "end": fmt(arrive), "blocks": blocks}
+        for label, s, e, _ in resolve(day):
+            print(f"  {fmt(s)}-{fmt(e)}  {label}")
+        print(f"start by {fmt(start)} to arrive at {fmt(arrive)}")
+        if "--write" in argv:
+            data["overrides"][date] = {"note": "planned backward from arrive-by", "day": day}
+            errs = validate(data)
+            if errs:
+                print("FAIL"); [print(" -", e) for e in errs]; return 1
+            (ROOT / "schedule.json").write_text(json.dumps(data, indent=2) + "\n")
+            print(f"wrote override for {date}")
+        return 0
     print(__doc__); return 2
 
 
