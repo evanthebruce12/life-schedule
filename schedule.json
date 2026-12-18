@@ -210,17 +210,11 @@
     },
     "fri": {
       "unstructured": true,
-      "needs": [
-        "wake time",
-        "lift length (second half of upper/lower split)"
-      ]
+      "needs": []
     },
     "sat": {
       "unstructured": true,
-      "needs": [
-        "wake time",
-        "lift length (second half of upper/lower split)"
-      ]
+      "needs": []
     },
     "sun": {
       "start": "6:35am",

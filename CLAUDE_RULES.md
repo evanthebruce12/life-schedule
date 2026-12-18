@@ -45,10 +45,11 @@ Evan gives when he starts falling asleep. He is asleep 15 minutes later; count s
 ## Standard blocks
 - "Bible & Breakfast" = 60 min. Just breakfast = 30 min (Sunday's breakfast is 15 min as locked).
 
-## Random days (Fri/Sat or any one-off)
-Build the whole day as an override from what he tells you, e.g. wake, lift (ask length), drive home,
-get ready, drive to pick up Kenna, then the next stop. Ask for missing wake time and lift length.
-Fri/Sat are the second half of the upper/lower lift split.
+## Fri/Sat and random days
+Friday and Saturday are open on purpose. They stay open in `locked_week`. Never ask Evan for a wake time or lift length to "fill them in",
+and never add structure to them on your own. They show on the widget as "Open" until he gives you a plan for a specific date.
+When he does (e.g. wake, lift, drive home, get ready, pick someone up, next stop), save only what he tells you, as an extra plan
+for that date (or as the whole day if he gives you the whole day). Ask only for what you truly cannot work out, and look up drive times yourself.
 
 ## Commit message
 `once 2026-12-18: running behind 15 min` or `lock: Mon wake now 7:30am`.
