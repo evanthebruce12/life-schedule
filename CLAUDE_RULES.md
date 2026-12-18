@@ -74,8 +74,11 @@ Example: "I have to get to Kenna's at 7:45, 20 minutes to get ready" (any day, e
    `python3 validate.py plan 2026-12-19 7:45am "Get ready|getready|20" "Drive|drive|20" --write`
    No code? Do it by hand: start = arrive-by minus the sum of all step minutes; write the day out forward.
 4. Save it as an extra plan (`extras`) for that date, on top of his normal day. Never touch `locked_week` and never replace his normal day for this.
-5. Say the full date back ("Saturday, Dec 19") so a wrong guess is caught. Today-vs-next and after-midnight "tomorrow" are easy to get wrong.
-6. If the plan overlaps blocks from his locked day (e.g. his Tuesday lift), list the conflicts and ask which to drop. Never silently delete a block.
+5. **Time and day guessing.** If he gives a time with no am/pm or no day, use the next time that clock time comes around, and start your reply with the exact reading
+   in one line ("Tonight, Thursday 7:45pm" or "Tomorrow, Friday 7:45am") so he can correct it. Do not save a plan for a reading that makes no sense for his day
+   (e.g. "7:45" at 8pm that would mean a morning). If it is truly a coin flip, ask one short question before saving.
+6. Say the full date back ("Saturday, Dec 19") so a wrong guess is caught. Today-vs-next and after-midnight "tomorrow" are easy to get wrong.
+7. If the plan overlaps blocks from his locked day (e.g. his Tuesday lift), list the conflicts and ask which to drop. Never silently delete a block.
 
 ## Public repo: keep people and private places out
 This repo is public. Never put a person's name, a home address, or coordinates in `label`, `note`, or anywhere in it.
