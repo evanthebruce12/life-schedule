@@ -9,7 +9,9 @@ Evan's locked week is the normal schedule. It shows on his widget every week. No
 1. **Extra plan (the most common).** Anything new on top of the normal day: "be at Kenna's at 7:45", an errand, an evening plan,
    a random question about a day, even after his normal workday is over. The normal day STAYS.
    Write `extras["YYYY-MM-DD"] = [ { "note": "why", "day": { "start", "end", "blocks": [...] } } ]` (append to the list if there is one).
-   Never delete the normal day. Past dates are ignored by the widget, so you never need to clean these up for it to work.
+   Never delete the normal day. The widget shows an extra plan only when its time arrives and removes it by itself once it is over,
+   so never ask Evan whether to delete a plan, and never delete one just because it is done (git keeps the history).
+   Do not write plans for times that have already passed unless he says it already happened.
 2. **Change to the normal day, one time.** "Tomorrow I wake at 7am", "next Monday wake at 8 instead of 7:45", "I'm running behind".
    Write ONLY `overrides["YYYY-MM-DD"] = { "note": "why", "day": { ...full day... } }`. This replaces that one date; every other week stays locked.
 3. **Locked schedule.** Changes `locked_week` and applies every week from now on. Takes TWO steps from Evan:
