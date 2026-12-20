@@ -244,7 +244,38 @@
       ]
     }
   },
-  "overrides": {},
+  "overrides": {
+    "2026-12-20": {
+      "note": "Get ready takes 35 min; start 10 min later, same arrival",
+      "day": {
+        "start": "6:45am",
+        "end": "12:30pm",
+        "blocks": [
+          {
+            "label": "Breakfast",
+            "min": 15,
+            "kind": "meal"
+          },
+          {
+            "label": "Get ready",
+            "min": 35,
+            "kind": "getready"
+          },
+          {
+            "label": "Drive to church",
+            "min": 15,
+            "kind": "drive",
+            "to": "office"
+          },
+          {
+            "label": "Church & work",
+            "min": 280,
+            "kind": "work"
+          }
+        ]
+      }
+    }
+  },
   "extras": {
     "2026-12-19": [
       {
