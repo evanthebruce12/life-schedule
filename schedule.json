@@ -24,6 +24,12 @@
       "address": "710 Chicago Dr, Holland, MI 49423",
       "lat": 42.7977,
       "lon": -86.0774
+    },
+    "old_navy": {
+      "name": "Old Navy",
+      "address": "12635 Felch St Ste 50, Holland, MI 49424",
+      "lat": 42.8226,
+      "lon": -86.0943
     }
   },
   "locked_week": {
@@ -314,6 +320,34 @@
               "label": "Drive",
               "min": 14,
               "kind": "drive"
+            }
+          ]
+        }
+      }
+    ],
+    "2026-12-24": [
+      {
+        "note": "Old Navy stop on the way to church (10:30am huddle)",
+        "day": {
+          "start": "10am",
+          "end": "10:30am",
+          "blocks": [
+            {
+              "label": "Drive to Old Navy",
+              "min": 9,
+              "kind": "drive",
+              "to": "old_navy"
+            },
+            {
+              "label": "Old Navy",
+              "min": 15,
+              "kind": "errand"
+            },
+            {
+              "label": "Drive to office (Engedi)",
+              "min": 6,
+              "kind": "drive",
+              "to": "office"
             }
           ]
         }
